@@ -2,177 +2,115 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>aesthetic flip book · portrait album</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipbook Style Menu</title>
 
 <style>
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    transition: none !important;
+    animation: none !important;
 }
 
+/* BODY */
 body {
+    font-family: 'Cormorant Garamond', serif;
     background: #2b2b26;
-    background-image: radial-gradient(circle at 30% 40%, #4a4036 0%, #1f1e1a 100%);
-    min-height: 100vh;
+    color: #fff;
     display: flex;
     justify-content: center;
-    align-items: center;
-    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
-    padding: 0.8rem;
+    padding: 2rem 0;
 }
 
-/* WRAPPER */
+/* BOOK WRAPPER */
 .book-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
     max-width: 800px;
-    padding: 0 0.5rem;
-}
-
-/* BOOK */
-.book {
+    width: 100%;
     position: relative;
-    width: 100%;
-    aspect-ratio: 1240 / 1748;
-    perspective: 2800px;
-    box-shadow: 
-        0 20px 35px -8px rgba(0,0,0,0.7),
-        0 0 0 1px #cfb595 inset,
-        0 0 0 2px #8f7a60 inset;
-    border-radius: 6px 20px 20px 6px;
+}
+
+/* BOOK (3D look but no flip) */
+.book {
     background: #dbcbb8;
-}
-
-/* PAGES */
-.page-container {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
     border-radius: 6px 20px 20px 6px;
-    pointer-events: none;
-}
-
-.page {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    transform-origin: left center;
-    transform-style: preserve-3d;
-    border-radius: 6px 20px 20px 6px;
-    box-shadow: 0 0 25px rgba(0,0,0,0.4);
-    pointer-events: auto;
-    cursor: pointer;
-}
-
-.page-front, .page-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    border-radius: 6px 20px 20px 6px;
-    overflow: hidden;
-    background: #1f1b16;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.page-front {
-    transform: rotateY(0deg);
-}
-
-.page-back {
-    transform: rotateY(180deg);
-}
-
-.page img, .page iframe {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: none;
-}
-
-.page iframe {
-    object-fit: fill;
-    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 2px #8f7a60;
+    position: relative;
+    padding: 20px;
 }
 
 /* SPINE */
 .book::before {
     content: '';
     position: absolute;
-    top: 8px; left: -12px;
-    width: 22px; height: calc(100% - 16px);
+    top: 8px;
+    left: -12px;
+    width: 22px;
+    height: calc(100% - 16px);
     background: linear-gradient(145deg, #8b775b, #5f4f3a);
     border-radius: 8px 0 0 8px;
-    box-shadow: 
-        inset -4px 0 6px #32281d,
-        2px 0 5px rgba(0,0,0,0.5);
-    z-index: 15;
+    box-shadow: inset -4px 0 6px #32281d, 2px 0 5px rgba(0,0,0,0.5);
+}
+
+/* PAGES */
+.page {
+    display: none; /* show only the active page */
+    background: #1f1b16;
+    border-radius: 6px 20px 20px 6px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    padding: 10px;
+}
+
+/* ACTIVE PAGE */
+.page.active {
+    display: block;
+}
+
+/* IMAGE / IFRAME */
+.page img {
+    width: 100%;
+    display: block;
+    border-radius: 6px;
+}
+
+.page iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
 }
 
 /* CONTROLS */
 .controls {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     display: flex;
-    gap: 1.2rem;
-    flex-wrap: wrap;
     justify-content: center;
+    gap: 1rem;
 }
 
 button {
-    background: #b2906b;
+    padding: 10px 20px;
     border: none;
+    background: #b2906b;
     color: #fcf3e6;
-    padding: 0.9rem 2.2rem;
     border-radius: 50px;
-    font-size: 1.3rem;
-    font-family: 'Cormorant Garamond', serif;
     cursor: pointer;
-    min-width: 150px;
 }
 
 button:disabled {
     opacity: 0.3;
     cursor: default;
-    background: #796b5c;
 }
 
-/* TEXT */
+/* PAGE INDICATOR */
 .page-indicator {
-    color: #e7d9c5;
-    font-size: 1.3rem;
-    margin-top: 1.2rem;
-    background: rgba(40, 30, 20, 0.4);
-    padding: 0.3rem 2rem;
-    border-radius: 60px;
-}
-
-.error-note {
-    color: #fdd7b0;
+    text-align: center;
     margin-top: 1rem;
-    font-size: 1rem;
-    background: #332e27b3;
-    padding: 0.4rem 1.2rem;
-    border-radius: 30px;
+    font-size: 1.2rem;
+    color: #e7d9c5;
 }
 
-/* MOBILE */
-@media (max-width: 520px) {
-    .controls {
-        flex-direction: column;
-        width: 100%;
-        align-items: center;
-    }
-    button {
-        width: 80%;
-    }
-}
 </style>
 </head>
 
@@ -182,21 +120,18 @@ button:disabled {
     <div class="book" id="book"></div>
 
     <div class="controls">
-        <button id="prevBtn" disabled>◀ PREVIOUS</button>
-        <button id="nextBtn" disabled>NEXT ▶</button>
+        <button id="prevBtn">◀ PREVIOUS</button>
+        <button id="nextBtn">NEXT ▶</button>
     </div>
 
     <div class="page-indicator" id="indicator">–</div>
-    <div class="error-note" id="errorMsg"></div>
 </div>
 
 <script>
-(function() {
-
 const pages = [
-    "images/main.png",      
+    "images/main.png",
     "boisons.html",
-    "plats.html", 
+    "plats.html",
     "sangria.html",
     "oro.html",
     "baeuf.html",
@@ -207,114 +142,53 @@ const pages = [
     "images/end.png"
 ];
 
-const bookEl = document.getElementById('book');
+const book = document.getElementById('book');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const indicator = document.getElementById('indicator');
 
-let currentPage = 0;
-let pageElements = [];
+let current = 0;
+let pageEls = [];
 
-function isHtmlFile(path) {
-    return path.toLowerCase().endsWith('.html');
+// Check if file is HTML
+function isHTML(file) {
+    return file.endsWith('.html');
 }
 
-function buildBook() {
-    bookEl.innerHTML = '';
-    pageElements = [];
+// Build pages
+pages.forEach(src => {
+    const page = document.createElement('div');
+    page.className = 'page';
 
-    pages.forEach((src, index) => {
-
-        const container = document.createElement('div');
-        container.className = 'page-container';
-        container.style.zIndex = pages.length - index;
-
-        const page = document.createElement('div');
-        page.className = 'page';
-        page.dataset.page = index;
-
-        const front = document.createElement('div');
-        front.className = 'page-front';
-
-        const back = document.createElement('div');
-        back.className = 'page-back';
-
-        if (isHtmlFile(src)) {
-            const iframe = document.createElement('iframe');
-            iframe.src = src;
-            front.appendChild(iframe);
-
-            const iframe2 = document.createElement('iframe');
-            iframe2.src = src;
-            back.appendChild(iframe2);
-        } else {
-            const img = document.createElement('img');
-            img.src = src;
-            front.appendChild(img);
-
-            const img2 = document.createElement('img');
-            img2.src = src;
-            back.appendChild(img2);
-        }
-
-        page.appendChild(front);
-        page.appendChild(back);
-        container.appendChild(page);
-        bookEl.appendChild(container);
-
-        pageElements.push(container);
-
-        page.addEventListener('click', () => {
-            if (index === currentPage) turnNext();
-        });
-    });
-
-    update();
-}
-
-function turnNext() {
-    if (currentPage < pages.length - 1) {
-        pageElements[currentPage].style.transform = 'rotateY(-180deg)';
-        pageElements[currentPage].style.zIndex = 0;
-        currentPage++;
-        update();
+    if (isHTML(src)) {
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        page.appendChild(iframe);
+    } else {
+        const img = document.createElement('img');
+        img.src = src;
+        page.appendChild(img);
     }
-}
 
-function turnPrev() {
-    if (currentPage > 0) {
-        currentPage--;
-        pageElements[currentPage].style.transform = 'rotateY(0deg)';
-        pageElements[currentPage].style.zIndex = pages.length;
-        update();
-    }
-}
-
-function update() {
-    indicator.textContent = `📖 ${currentPage+1} / ${pages.length}`;
-    prevBtn.disabled = currentPage === 0;
-    nextBtn.disabled = currentPage === pages.length - 1;
-}
-
-nextBtn.onclick = turnNext;
-prevBtn.onclick = turnPrev;
-
-buildBook();
-
-/* swipe */
-let startX = 0;
-bookEl.addEventListener('touchstart', e => {
-    startX = e.changedTouches[0].screenX;
+    book.appendChild(page);
+    pageEls.push(page);
 });
 
-bookEl.addEventListener('touchend', e => {
-    let diff = e.changedTouches[0].screenX - startX;
-    if (Math.abs(diff) > 40) {
-        diff < 0 ? turnNext() : turnPrev();
-    }
-});
+// Show page instantly
+function showPage(i) {
+    pageEls.forEach(p => p.classList.remove('active'));
+    pageEls[i].classList.add('active');
+    indicator.textContent = `📖 ${i+1} / ${pages.length}`;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === pages.length - 1;
+}
 
-})();
+// Buttons
+prevBtn.onclick = () => { if(current>0) { current--; showPage(current); }};
+nextBtn.onclick = () => { if(current<pages.length-1) { current++; showPage(current); }};
+
+// Init
+showPage(0);
 </script>
 
 </body>
